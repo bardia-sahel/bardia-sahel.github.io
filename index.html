@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100817">
+<title>بردیا و ساحل</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}
+body{
+ min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;
+ background:radial-gradient(ellipse at 50% 40%,#40133e 0%,#1b0b27 48%,#09050f 100%);
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ -webkit-tap-highlight-color:transparent
+}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff0f8;opacity:.5;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:1;transform:scale(1.7)}}
+.glow{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(85px);opacity:.16;background:#ff328a;left:-100px;top:15%;pointer-events:none}
+.glow.two{left:auto;right:-110px;top:auto;bottom:0;background:#9650ff}
+main{position:relative;width:min(100%,650px);padding:24px 14px;z-index:1}
+h1{font-size:clamp(28px,7vw,43px);color:#ff9bc5;margin:0 0 5px;text-shadow:0 0 24px #ff4d9b55}
+.names{font-size:clamp(17px,4.5vw,22px);color:#ffe0ee;margin:0 0 3px}
+.stage{height:min(68vh,470px);min-height:340px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px;overflow:hidden;touch-action:pan-y}
+.heart-control{width:min(78vw,340px);height:min(78vw,340px);max-width:340px;max-height:340px;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;position:relative;z-index:3;transition:opacity .4s,transform .4s,filter .4s}
+.heart-control:active{cursor:grabbing}
+.pulse{width:100%;height:100%;animation:beat 1.55s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.055)}27%{transform:scale(1)}40%{transform:scale(1.03)}}
+.heart3d{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-17deg);filter:drop-shadow(0 22px 24px #0008)}
+svg{width:100%;height:100%;overflow:visible}
+.back{fill:#75103c;stroke:#ff6fae;stroke-width:2}
+.mid{fill:#c51c61;stroke:#ff82b7;stroke-width:2}
+.face{fill:url(#hg);stroke:#ffc0dc;stroke-width:2.5}
+.shine{fill:none;stroke:#ffffff88;stroke-width:7;stroke-linecap:round}
+.stage.exploded .heart-control{opacity:0;transform:scale(.3);filter:blur(8px);pointer-events:none}
+.small-heart{position:absolute;z-index:5;border:0;background:transparent;padding:0;color:#ff75b5;line-height:1;text-shadow:0 0 14px #ff4195aa;transform:translate(-50%,-50%) scale(.1);animation:burst .8s cubic-bezier(.15,.8,.25,1.15) forwards,hover 2.8s ease-in-out .8s infinite alternate}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-30deg)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes hover{to{margin-top:-13px}}
+.letter-heart{position:absolute;z-index:8;left:50%;top:76%;transform:translate(-50%,-50%) scale(.1);border:0;background:transparent;color:#fff;cursor:pointer;font-size:61px;line-height:1;filter:drop-shadow(0 0 16px #ff589de6);animation:appear .8s .4s cubic-bezier(.15,.8,.25,1.2) forwards}
+.letter-heart span{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:12px;font-weight:bold;color:white;text-shadow:0 1px 5px #8e174f}
+@keyframes appear{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-30deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(8deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:#08030ddd;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:17px}
+.overlay.open{display:flex}
+.letter{width:min(100%,540px);max-height:88vh;overflow-y:auto;border-radius:24px;padding:27px 22px 22px;background:linear-gradient(160deg,#42183f,#201027 72%);border:1px solid #ffafd166;box-shadow:0 18px 70px #0008,0 0 35px #ff398926;animation:open .45s ease both}
+@keyframes open{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter h2{margin:0 0 17px;color:#ff9bc5;font-size:23px}
+.poem{color:#fff0f7;font-size:15px;line-height:2.55;white-space:pre-line;margin:8px 0 20px}
+.close{border:1px solid #ffc0dc55;border-radius:999px;padding:10px 24px;color:#fff;background:#ffffff12;font:14px Tahoma;cursor:pointer}
+#again{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;border:1px solid #ffc0dc55;border-radius:999px;padding:10px 20px;color:#fff;background:#37132f;font:13px Tahoma;cursor:pointer}
+@media(max-width:420px){main{padding:18px 10px}.stage{min-height:330px}.heart-control{width:min(80vw,300px);height:min(80vw,300px)}.poem{font-size:14px;line-height:2.4}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="glow"></div><div class="glow two"></div>
+<main>
+ <h1>بردیا و ساحل</h1>
+ <div class="names">♥</div>
+ <section class="stage" id="stage">
+  <div class="heart-control" id="heartControl" role="button" tabindex="0" aria-label="قلب">
+   <div class="pulse">
+    <div class="heart3d" id="heart3d">
+     <svg viewBox="0 0 360 330" aria-hidden="true">
+      <defs>
+       <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffc0dc"/><stop offset="28%" stop-color="#ff5b9d"/><stop offset="65%" stop-color="#ed246e"/><stop offset="100%" stop-color="#9d124d"/>
+       </linearGradient>
+       <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d72a70"/><stop offset="100%" stop-color="#650d3b"/></linearGradient>
+       <radialGradient id="shineGlow"><stop offset="0%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path class="back" d="M180 304 C145 274 30 194 30 112 C30 48 105 13 180 83 C255 13 330 48 330 112 C330 194 215 274 180 304Z" transform="translate(0 15)"/>
+      <path d="M180 304 C145 274 30 194 30 112 C30 48 105 13 180 83 C255 13 330 48 330 112 C330 194 215 274 180 304Z" fill="url(#side)" transform="translate(0 8)"/>
+      <path class="mid" d="M180 304 C145 274 30 194 30 112 C30 48 105 13 180 83 C255 13 330 48 330 112 C330 194 215 274 180 304Z" transform="translate(0 3)"/>
+      <path class="face" d="M180 304 C145 274 30 194 30 112 C30 48 105 13 180 83 C255 13 330 48 330 112 C330 194 215 274 180 304Z"/>
+      <path class="shine" d="M102 91 C119 63 151 66 169 91"/>
+      <ellipse cx="107" cy="111" rx="43" ry="25" fill="url(#shineGlow)" transform="rotate(-35 107 111)"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+ <article class="letter">
+  <h2 id="letterTitle">برای بردیا و ساحل ❤️</h2>
+  <div class="poem">اگر ستاره‌ای از آسمان جدا شود،
+هنوز در چشم شب، نوری به‌جا می‌ماند؛
+مثل بعضی آدم‌ها
+که حتی با یک لبخند،
+در خاطر روزگار روشن می‌مانند.
+
+شاید قشنگیِ دنیا همین باشد:
+دو نام در کنار هم،
+دو پنجره رو به روشنایی،
+و راهی که با مهربانی
+از میان روزهای معمولی می‌گذرد.
+
+اگر بهار، عطر شکوفه دارد،
+اگر شب، راز ماه را می‌داند،
+من از میان تمام واژه‌ها
+برای تو و این قصه‌ی قشنگ،
+آرامش و لبخند را انتخاب می‌کنم.
+
+بمانید مثل ترانه‌ای در باد،
+مثل نوری پشت پنجره‌ی باران؛
+که بعضی حس‌های خوب،
+نه به گفتن نیاز دارند
+و نه به دلیل آوردن...
+
+فقط باید از دل نوشته شوند. ❤️</div>
+  <button class="close" id="closeLetter" type="button">بستن نامه</button>
+ </article>
+</div>
+<button id="again" type="button">♥</button>
+
+<script>
+(function(){
+ var sky=document.getElementById("sky");
+ var stage=document.getElementById("stage");
+ var control=document.getElementById("heartControl");
+ var heart3d=document.getElementById("heart3d");
+ var overlay=document.getElementById("overlay");
+ var again=document.getElementById("again");
+ var close=document.getElementById("closeLetter");
+ var started=false, rx=-8, ry=-17, activePointer=null, moved=false, sx=0, sy=0;
+
+ for(var i=0;i<85;i++){
+  var star=document.createElement("i");
+  star.className="star";
+  star.style.left=(Math.random()*100)+"%";
+  star.style.top=(Math.random()*100)+"%";
+  star.style.animationDelay=(Math.random()*3)+"s";
+  sky.appendChild(star);
+ }
+ function rotate(){
+  heart3d.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+ }
+ function explode(){
+  if(started)return;
+  started=true;
+  stage.classList.add("exploded");
+  var places=[[10,22],[25,15],[40,23],[62,17],[80,25],[91,47],[76,52],[59,43],[39,52],[18,53],[8,70],[29,68],[70,67],[88,74],[44,37],[55,75],[34,37],[84,15]];
+  var icons=["♥","♡","❤","💗","💕"];
+  for(var j=0;j<places.length;j++){
+   var h=document.createElement("span");
+   h.className="small-heart";
+   h.textContent=icons[j%icons.length];
+   h.style.left=places[j][0]+"%";
+   h.style.top=places[j][1]+"%";
+   h.style.fontSize=(23+(j%4)*8)+"px";
+   h.style.animationDelay=(j*.035)+"s";
+   stage.appendChild(h);
+  }
+  var letter=document.createElement("button");
+  letter.type="button";
+  letter.className="letter-heart";
+  letter.setAttribute("aria-label","نامه");
+  letter.innerHTML="♥<span>نامه</span>";
+  letter.addEventListener("click",function(){overlay.classList.add("open");close.focus();});
+  stage.appendChild(letter);
+  again.style.display="block";
+ }
+ control.addEventListener("pointerdown",function(e){
+  if(started)return;
+  activePointer=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;
+  if(control.setPointerCapture)control.setPointerCapture(activePointer);
+ });
+ control.addEventListener("pointermove",function(e){
+  if(activePointer!==e.pointerId||started)return;
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  if(moved){
+   ry+=dx*.65;rx-=dy*.55;rx=Math.max(-65,Math.min(65,rx));rotate();
+   sx=e.clientX;sy=e.clientY;
+  }
+ });
+ control.addEventListener("pointerup",function(e){
+  if(activePointer!==e.pointerId)return;
+  activePointer=null;
+  if(!moved)explode();
+ });
+ control.addEventListener("pointercancel",function(){activePointer=null;});
+ control.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&!started){e.preventDefault();explode();}
+ });
+ close.addEventListener("click",function(){overlay.classList.remove("open");});
+ overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.classList.remove("open");});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")overlay.classList.remove("open");});
+ again.addEventListener("click",function(){
+  var extras=stage.querySelectorAll(".small-heart,.letter-heart");
+  for(var k=0;k<extras.length;k++)extras[k].remove();
+  stage.classList.remove("exploded");started=false;rx=-8;ry=-17;rotate();again.style.display="none";
+ });
+})();
+</script>
+</body>
+</html>
